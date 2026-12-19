@@ -44,6 +44,17 @@
       background-size: 48px 48px;
     }
 
+    /* Dark theme for Leaflet zoom buttons */
+    .leaflet-control-zoom a {
+      background: rgba(11, 24, 42, 0.92) !important;
+      color: var(--cyan) !important;
+      border-color: var(--border) !important;
+    }
+    .leaflet-control-zoom a:hover {
+      background: var(--cyan) !important;
+      color: #050b14 !important;
+    }
+
     /* Top Bridge HUD Bar */
     .hud-bar {
       position: sticky; top: 0; z-index: 1000;
@@ -283,7 +294,7 @@
         <div class="kpi-sub">HIMT, Chennai (2025)</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Valid Visas & CDC</div>
+        <div class="kpi-label">Valid Visas &amp; CDC</div>
         <div class="kpi-value">US + 2 CDC</div>
         <div class="kpi-sub">Indian &amp; Marshall Islands CDC</div>
       </div>
@@ -332,7 +343,7 @@
       <div class="card map-card">
         <div class="card-header">
           <div class="card-title">Interactive World Voyage Map</div>
-          <span style="font-size:0.78rem; color:var(--muted);">Zoom, pan &amp; click pins • Yellow dot: GENCO TIBERIUS</span>
+          <span style="font-size:0.78rem; color:var(--muted);">Zoom, pan &amp; click pins • Golden Arrow: GENCO TIBERIUS</span>
         </div>
         <div id="voyageMap"></div>
         <div class="map-note">Sample route shown — exact ports visited on GENCO TIBERIUS can be updated inside <code>voyageWaypoints</code>.</div>
@@ -505,7 +516,7 @@
       worldCopyJump: true,
       minZoom: 2,
       maxZoom: 10
-    }).setView([8, 68], 2);
+    });
 
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
       attribution: 'Tiles &copy; Esri',
@@ -537,6 +548,9 @@
       color: '#00e5ff', weight: 2.5, dashArray: '8, 10', opacity: 0.95
     }).addTo(map);
 
+    // Auto-center map cleanly on the route
+    map.fitBounds(routeCoords, { padding: [45, 45] });
+
     // Glowing port markers
     voyageWaypoints.forEach(p => {
       L.circleMarker(p.coords, {
@@ -550,13 +564,18 @@
       .bindPopup(`<b style="color:#0a192f; font-size:13px;">${p.name}</b><br><span style="font-size:12px; color:#334155;">${p.note}</span>`);
     });
 
-    // Moving Ship Beacon along the route
+    // Moving Rotating Ship Arrow (Asli ECDIS Vessel Icon)
     const shipIcon = L.divIcon({
       className: '',
-      html: `<div style="width:14px;height:14px;background:#ffb800;border:2px solid #fff;border-radius:50%;box-shadow:0 0 14px #ffb800;"></div>`,
-      iconSize: [14, 14],
-      iconAnchor: [7, 7]
+      html: `<div id="shipArrow" style="width:20px;height:20px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 8px #ffb800);">
+               <svg viewBox="0 0 24 24" width="20" height="20" fill="#ffb800" stroke="#050b14" stroke-width="1.5">
+                 <path d="M12 2L19 20L12 16L5 20L12 2Z"/>
+               </svg>
+             </div>`,
+      iconSize: [20, 20],
+      iconAnchor: [10, 10]
     });
+
     const shipMarker = L.marker(routeCoords[0], { icon: shipIcon }).addTo(map)
       .bindPopup('<b style="color:#0a192f;">GENCO TIBERIUS</b><br><span style="font-size:12px;">Capesize Bulk Carrier</span>');
 
@@ -572,6 +591,11 @@
       const lat = a[0] + (b[0] - a[0]) * t;
       const lng = a[1] + (b[1] - a[1]) * t;
       shipMarker.setLatLng([lat, lng]);
+
+      const angle = Math.atan2(b[1] - a[1], b[0] - a[0]) * (180 / Math.PI);
+      const arrow = document.getElementById('shipArrow');
+      if (arrow) arrow.style.transform = `rotate(${angle}deg)`;
+
       requestAnimationFrame(animateShip);
     }
     animateShip();
