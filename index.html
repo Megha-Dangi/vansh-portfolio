@@ -1,604 +1,1233 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vansh Dangi | Deck Cadet • Maritime Portfolio</title>
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <!-- Leaflet Map CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <style>
-    :root {
-      --bg-dark: #050b14;
-      --bg-deep: #091526;
-      --panel: rgba(11, 24, 42, 0.84);
-      --border: rgba(0, 229, 255, 0.24);
-      --border-strong: rgba(0, 229, 255, 0.55);
-      --cyan: #00e5ff;
-      --emerald: #00ff9d;
-      --amber: #ffb800;
-      --text: #e8f2ff;
-      --muted: #8ea9c7;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vansh Dangi | Deck Cadet • Maritime Portfolio</title>
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Inter', sans-serif;
-      background:
-        radial-gradient(circle at 85% 10%, rgba(0, 229, 255, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 15% 80%, rgba(0, 255, 157, 0.08) 0%, transparent 45%),
-        linear-gradient(180deg, var(--bg-dark) 0%, #07111f 100%);
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
-    body::before {
-      content: "";
-      position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background-image:
-        linear-gradient(rgba(0, 229, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 229, 255, 0.025) 1px, transparent 1px);
-      background-size: 48px 48px;
-    }
+<style>
+:root {
+  --bg-dark:#050b14;
+  --panel:rgba(11,24,42,.88);
+  --border:rgba(0,229,255,.24);
+  --cyan:#00e5ff;
+  --emerald:#00ff9d;
+  --text:#e8f2ff;
+  --muted:#8ea9c7;
+}
 
-    /* Dark theme for Leaflet zoom buttons */
-    .leaflet-control-zoom a {
-      background: rgba(11, 24, 42, 0.92) !important;
-      color: var(--cyan) !important;
-      border-color: var(--border) !important;
-    }
-    .leaflet-control-zoom a:hover {
-      background: var(--cyan) !important;
-      color: #050b14 !important;
-    }
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
 
-    /* Top Bridge HUD Bar */
-    .hud-bar {
-      position: sticky; top: 0; z-index: 1000;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-      padding: 12px 24px;
-      background: rgba(4, 10, 18, 0.92);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-    }
-    .hud-brand {
-      font-family: 'Orbitron', sans-serif;
-      color: var(--cyan); font-weight: 700; letter-spacing: 1.5px;
-      display: flex; align-items: center; gap: 9px;
-      font-size: 0.9rem;
-    }
-    .status-dot {
-      width: 9px; height: 9px; border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 12px var(--emerald);
-      animation: pulse 1.8s infinite;
-    }
-    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.9); } }
-    .hud-metrics { display: flex; gap: 18px; color: var(--muted); flex-wrap: wrap; align-items: center; }
-    .hud-metrics span strong { color: var(--text); }
-    .hud-badge {
-      padding: 3px 10px; border-radius: 99px;
-      background: rgba(0, 255, 157, 0.14);
-      border: 1px solid rgba(0, 255, 157, 0.35);
-      color: var(--emerald); font-weight: 600; font-size: 0.72rem;
-    }
+body {
+  font-family:'Inter',sans-serif;
+  background:
+    radial-gradient(circle at 85% 10%,rgba(0,229,255,.12),transparent 40%),
+    radial-gradient(circle at 15% 80%,rgba(0,255,157,.08),transparent 45%),
+    linear-gradient(180deg,#050b14,#07111f);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
 
-    .container { position: relative; z-index: 1; max-width: 1280px; margin: 24px auto; padding: 0 18px 48px; }
+body::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background-image:
+    linear-gradient(rgba(0,229,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,.025) 1px,transparent 1px);
+  background-size:48px 48px;
+}
 
-    /* KPI Summary Strip */
-    .kpi-strip {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px;
-    }
-    @media (max-width: 820px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
-    .kpi-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
-      backdrop-filter: blur(10px);
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .kpi-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
-    .kpi-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px;
-    }
-    .kpi-value {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 1.25rem; color: var(--cyan); font-weight: 700; margin-top: 4px;
-    }
-    .kpi-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+/* Header */
+.hud-bar {
+  position:sticky;
+  top:0;
+  z-index:1000;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:15px 24px;
+  background:rgba(4,10,18,.94);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  font-family:'JetBrains Mono',monospace;
+  font-size:.8rem;
+}
 
-    /* Hero Grid */
-    .hero-grid {
-      display: grid; grid-template-columns: 350px 1fr; gap: 20px; margin-bottom: 24px;
-    }
-    @media (max-width: 940px) { .hero-grid { grid-template-columns: 1fr; } }
+.hud-brand {
+  font-family:'Orbitron',sans-serif;
+  color:var(--cyan);
+  font-weight:700;
+  letter-spacing:1.5px;
+  font-size:1rem;
+}
 
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.42);
-    }
+.hud-metrics {
+  display:flex;
+  gap:18px;
+  color:var(--muted);
+  flex-wrap:wrap;
+  align-items:center;
+}
 
-    /* Profile Card */
-    .profile-card { text-align: center; display: flex; flex-direction: column; align-items: center; }
-    .photo-ring {
-      width: 142px; height: 142px; border-radius: 50%;
-      padding: 4px;
-      background: linear-gradient(135deg, var(--cyan), var(--emerald));
-      margin-bottom: 14px;
-      box-shadow: 0 0 24px rgba(0, 229, 255, 0.35);
-    }
-    .photo-ring img {
-      width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
-      background: #0c192b;
-    }
-    .profile-name { font-family: 'Orbitron', sans-serif; font-size: 1.48rem; letter-spacing: 1px; margin-bottom: 4px; }
-    .profile-rank {
-      color: var(--cyan); font-weight: 600; font-size: 0.88rem; letter-spacing: 1.3px;
-      text-transform: uppercase; margin-bottom: 12px;
-    }
-    .profile-bio {
-      font-size: 0.83rem; color: var(--muted); line-height: 1.55; margin-bottom: 14px;
-      padding: 10px 12px; border-radius: 8px; background: rgba(0, 229, 255, 0.05);
-      border: 1px solid rgba(0, 229, 255, 0.12);
-    }
-    .quick-info { width: 100%; text-align: left; font-size: 0.84rem; color: var(--muted); line-height: 1.85; margin-bottom: 16px; }
-    .quick-info strong { color: var(--text); }
+.hud-metrics strong {color:var(--text)}
 
-    .btn-row { display: flex; gap: 10px; width: 100%; flex-wrap: wrap; }
-    .btn {
-      flex: 1; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--cyan);
-      background: rgba(0, 229, 255, 0.12); color: var(--cyan);
-      font-weight: 600; font-size: 0.83rem; cursor: pointer; text-decoration: none;
-      transition: 0.25s; text-align: center;
-    }
-    .btn:hover { background: var(--cyan); color: #04101d; box-shadow: 0 0 18px rgba(0, 229, 255, 0.45); }
-    .btn-emerald { border-color: var(--emerald); color: var(--emerald); background: rgba(0, 255, 157, 0.1); }
-    .btn-emerald:hover { background: var(--emerald); color: #04101d; box-shadow: 0 0 18px rgba(0, 255, 157, 0.4); }
+.hud-badge {
+  padding:5px 12px;
+  border-radius:99px;
+  background:rgba(0,255,157,.14);
+  border:1px solid rgba(0,255,157,.35);
+  color:var(--emerald);
+  font-weight:600;
+  font-size:.72rem;
+}
 
-    /* Radar Mini-Widget */
-    .radar-wrap {
-      margin-top: 18px; display: flex; align-items: center; gap: 14px;
-      width: 100%; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .radar {
-      position: relative; width: 66px; height: 66px; border-radius: 50%;
-      border: 1.5px solid var(--emerald);
-      background:
-        radial-gradient(circle, transparent 32%, rgba(0, 255, 157, 0.2) 33%, transparent 34%),
-        radial-gradient(circle, transparent 64%, rgba(0, 255, 157, 0.2) 65%, transparent 66%),
-        radial-gradient(circle, rgba(0, 255, 157, 0.12) 0%, rgba(0, 25, 15, 0.85) 100%);
-      overflow: hidden; flex-shrink: 0;
-    }
-    .radar::before {
-      content: ""; position: absolute; inset: 0; border-radius: 50%;
-      background: conic-gradient(from 0deg, rgba(0, 255, 157, 0.65) 0deg, transparent 70deg);
-      animation: sweep 3s linear infinite;
-    }
-    @keyframes sweep { to { transform: rotate(360deg); } }
-    .radar-info { text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--muted); line-height: 1.65; }
-    .radar-info div strong { color: var(--emerald); }
+/* Main */
+.container {
+  position:relative;
+  z-index:1;
+  max-width:1280px;
+  margin:24px auto;
+  padding:0 18px 48px;
+}
 
-    /* Map Card */
-    .map-card { display: flex; flex-direction: column; }
-    .card-header {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 12px; flex-wrap: wrap; gap: 8px;
-    }
-    .card-title {
-      font-family: 'Orbitron', sans-serif; font-size: 1rem; color: var(--cyan);
-      letter-spacing: 0.8px; text-transform: uppercase;
-    }
-    #voyageMap {
-      width: 100%; flex: 1; min-height: 410px; border-radius: 10px;
-      border: 1px solid rgba(0, 229, 255, 0.32);
-      background: #07111f;
-      z-index: 1;
-    }
-    .map-note {
-      margin-top: 10px; font-size: 0.76rem; color: var(--muted);
-      font-family: 'JetBrains Mono', monospace;
-    }
+/* Summary cards */
+.kpi-strip {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-bottom:22px;
+}
 
-    /* Tabs */
-    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
-    .tab-btn {
-      padding: 10px 18px; border-radius: 8px; border: 1px solid var(--border);
-      background: rgba(11, 24, 42, 0.72); color: var(--muted);
-      font-family: 'Orbitron', sans-serif; font-size: 0.78rem; cursor: pointer;
-      transition: 0.25s; letter-spacing: 0.5px;
-    }
-    .tab-btn.active, .tab-btn:hover {
-      border-color: var(--cyan); color: var(--cyan);
-      background: rgba(0, 229, 255, 0.14);
-      box-shadow: 0 0 14px rgba(0, 229, 255, 0.18);
-    }
-    .tab-content { display: none; }
-    .tab-content.active { display: block; animation: fadeIn 0.28s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.kpi-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:16px;
+  transition:.2s;
+}
 
-    /* Tables */
-    .search-box {
-      width: 100%; max-width: 340px; padding: 9px 14px; border-radius: 8px;
-      border: 1px solid var(--border); background: #071221; color: var(--text);
-      font-size: 0.85rem; outline: none;
-    }
-    .search-box:focus { border-color: var(--cyan); }
-    .table-wrap { overflow-x: auto; margin-top: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td {
-      padding: 12px; text-align: left;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    }
-    th {
-      color: var(--cyan); font-family: 'JetBrains Mono', monospace;
-      font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.6px;
-      background: rgba(0, 229, 255, 0.06);
-    }
-    tr:hover td { background: rgba(0, 229, 255, 0.045); }
-    .badge {
-      display: inline-block; padding: 3px 10px; border-radius: 20px;
-      font-size: 0.73rem; font-weight: 600;
-      background: rgba(0, 255, 157, 0.14); color: var(--emerald);
-      border: 1px solid rgba(0, 255, 157, 0.32);
-    }
+.kpi-card:hover {
+  transform:translateY(-3px);
+  border-color:var(--cyan);
+}
 
-    /* Toast */
-    .toast {
-      position: fixed; bottom: 22px; right: 22px; z-index: 2000;
-      background: #0a1f36; border: 1px solid var(--emerald); color: var(--emerald);
-      padding: 11px 18px; border-radius: 8px; font-size: 0.86rem; font-weight: 600;
-      display: none; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.55);
-    }
+.kpi-label {
+  font-family:'JetBrains Mono',monospace;
+  font-size:.72rem;
+  color:var(--muted);
+  text-transform:uppercase;
+}
 
-    footer {
-      text-align: center; color: var(--muted); font-size: 0.8rem;
-      margin-top: 32px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-  </style>
+.kpi-value {
+  font-family:'Orbitron',sans-serif;
+  font-size:1.2rem;
+  color:var(--cyan);
+  font-weight:700;
+  margin-top:5px;
+}
+
+.kpi-sub {
+  font-size:.76rem;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+/* Profile and map */
+.hero-grid {
+  display:grid;
+  grid-template-columns:350px 1fr;
+  gap:20px;
+  margin-bottom:24px;
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:22px;
+  backdrop-filter:blur(12px);
+  box-shadow:0 12px 34px rgba(0,0,0,.42);
+}
+
+/* Profile */
+.profile-card {
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.photo-ring {
+  width:142px;
+  height:142px;
+  border-radius:50%;
+  padding:4px;
+  background:linear-gradient(135deg,var(--cyan),var(--emerald));
+  margin-bottom:14px;
+  box-shadow:0 0 24px rgba(0,229,255,.35);
+}
+
+.photo-ring img {
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+  background:#0c192b;
+}
+
+.profile-name {
+  font-family:'Orbitron',sans-serif;
+  font-size:1.48rem;
+  letter-spacing:1px;
+  margin-bottom:4px;
+}
+
+.profile-rank {
+  color:var(--cyan);
+  font-weight:600;
+  font-size:.88rem;
+  letter-spacing:1.3px;
+  text-transform:uppercase;
+  margin-bottom:12px;
+}
+
+.profile-bio {
+  font-size:.83rem;
+  color:var(--muted);
+  line-height:1.55;
+  margin-bottom:14px;
+  padding:10px 12px;
+  border-radius:8px;
+  background:rgba(0,229,255,.05);
+  border:1px solid rgba(0,229,255,.12);
+}
+
+.quick-info {
+  width:100%;
+  text-align:left;
+  font-size:.84rem;
+  color:var(--muted);
+  line-height:1.85;
+  margin-bottom:16px;
+}
+
+.quick-info strong {color:var(--text)}
+
+.btn-row {
+  display:flex;
+  gap:10px;
+  width:100%;
+  flex-wrap:wrap;
+}
+
+.btn {
+  flex:1;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid var(--cyan);
+  background:rgba(0,229,255,.12);
+  color:var(--cyan);
+  font-weight:600;
+  font-size:.83rem;
+  cursor:pointer;
+  text-decoration:none;
+  text-align:center;
+}
+
+.btn-emerald {
+  border-color:var(--emerald);
+  color:var(--emerald);
+  background:rgba(0,255,157,.1);
+}
+
+.btn:hover {
+  background:var(--cyan);
+  color:#04101d;
+}
+
+.btn-emerald:hover {
+  background:var(--emerald);
+}
+
+/* Voyage map */
+.map-card {
+  display:flex;
+  flex-direction:column;
+}
+
+.card-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:12px;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.card-title {
+  font-family:'Orbitron',sans-serif;
+  font-size:1rem;
+  color:var(--cyan);
+  letter-spacing:.8px;
+  text-transform:uppercase;
+}
+
+#voyageMap {
+  width:100%;
+  height:470px;
+  min-height:390px;
+  border-radius:12px;
+  border:1px solid rgba(0,229,255,.42);
+  background:#071827;
+  box-shadow:0 0 22px rgba(0,229,255,.08);
+  z-index:1;
+}
+
+.map-note {
+  margin-top:10px;
+  font-size:.76rem;
+  color:var(--muted);
+  font-family:'JetBrains Mono',monospace;
+  line-height:1.6;
+}
+
+.voyage-legend {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px 16px;
+  margin-top:12px;
+  color:var(--muted);
+  font-size:.75rem;
+}
+
+.legend-item {
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+
+.legend-dot {
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  display:inline-block;
+  background:#00ffb3;
+  box-shadow:0 0 10px #00ffb3;
+}
+
+.legend-ship {
+  font-size:1.1rem;
+}
+
+.leaflet-container {
+  font-family:'Inter',sans-serif;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background:#0b1b2c;
+  color:#e8f2ff;
+  border:1px solid rgba(0,229,255,.38);
+}
+
+.leaflet-popup-content {
+  margin:12px 15px;
+  line-height:1.5;
+}
+
+.port-popup-title {
+  color:#00e5ff;
+  font-weight:700;
+  font-size:13px;
+}
+
+.port-popup-sub {
+  color:#9cb4cc;
+  font-size:11px;
+}
+
+.port-number {
+  background:linear-gradient(135deg,#00e5ff,#00ffad);
+  border:2px solid #eaffff;
+  border-radius:50%;
+  width:29px;
+  height:29px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#031421;
+  font:800 12px 'JetBrains Mono',monospace;
+  box-shadow:
+    0 0 0 5px rgba(0,229,255,.16),
+    0 0 18px rgba(0,229,255,.8);
+}
+
+.ship-marker {
+  background:transparent;
+  border:0;
+}
+
+.ship-marker span {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:rgba(255,184,0,.20);
+  border:2px solid #ffcf5a;
+  box-shadow:
+    0 0 0 7px rgba(255,184,0,.13),
+    0 0 26px rgba(255,184,0,.7);
+  font-size:25px;
+}
+
+/* Tabs */
+.tabs {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:16px;
+}
+
+.tab-btn {
+  padding:10px 18px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:rgba(11,24,42,.72);
+  color:var(--muted);
+  font-family:'Orbitron',sans-serif;
+  font-size:.78rem;
+  cursor:pointer;
+}
+
+.tab-btn.active,
+.tab-btn:hover {
+  border-color:var(--cyan);
+  color:var(--cyan);
+  background:rgba(0,229,255,.14);
+}
+
+.tab-content {display:none}
+.tab-content.active {
+  display:block;
+  animation:fadeIn .28s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity:0;transform:translateY(6px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+/* Tables */
+.search-box {
+  width:100%;
+  max-width:340px;
+  padding:9px 14px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:#071221;
+  color:var(--text);
+  font-size:.85rem;
+}
+
+.table-wrap {
+  overflow-x:auto;
+  margin-top:12px;
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:.86rem;
+}
+
+th,td {
+  padding:12px;
+  text-align:left;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+th {
+  color:var(--cyan);
+  font-family:'JetBrains Mono',monospace;
+  font-size:.76rem;
+  text-transform:uppercase;
+  background:rgba(0,229,255,.06);
+}
+
+tr:hover td {
+  background:rgba(0,229,255,.045);
+}
+
+.badge {
+  display:inline-block;
+  padding:3px 10px;
+  border-radius:20px;
+  font-size:.73rem;
+  font-weight:600;
+  background:rgba(0,255,157,.14);
+  color:var(--emerald);
+  border:1px solid rgba(0,255,157,.32);
+}
+
+.toast {
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  z-index:2000;
+  background:#0a1f36;
+  border:1px solid var(--emerald);
+  color:var(--emerald);
+  padding:11px 18px;
+  border-radius:8px;
+  display:none;
+}
+
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:.8rem;
+  margin-top:32px;
+  padding-top:18px;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+
+@media(max-width:940px) {
+  .hero-grid {grid-template-columns:1fr}
+}
+
+@media(max-width:820px) {
+  .kpi-strip {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:600px) {
+  .hud-bar {padding:12px}
+  .hud-metrics {gap:9px}
+  .kpi-value {font-size:1rem}
+  .card {padding:15px}
+  #voyageMap {height:390px;min-height:360px}
+}
+</style>
 </head>
+
 <body>
 
-  <!-- Top Bridge HUD -->
-  <div class="hud-bar">
-    <div class="hud-brand"><span class="status-dot"></span> ECDIS // VANSH DANGI</div>
-    <div class="hud-metrics">
-      <span>RANK: <strong>DECK CADET</strong></span>
-      <span>VESSEL: <strong>GENCO TIBERIUS</strong></span>
-      <span>UTC: <strong id="utcClock">--:--:--</strong></span>
-      <span class="hud-badge">AVAILABLE TO JOIN</span>
-    </div>
+<!-- HEADER -->
+<div class="hud-bar">
+  <div class="hud-brand">VANSH DANGI</div>
+  <div class="hud-metrics">
+    <span>RANK: <strong>DECK CADET</strong></span>
+    <span>VESSEL: <strong>GENCO TIBERIUS</strong></span>
+    <span>UTC: <strong id="utcClock">--:--:--</strong></span>
+    <span class="hud-badge">AVAILABLE TO JOIN</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- SUMMARY -->
+<div class="kpi-strip">
+
+  <div class="kpi-card">
+    <div class="kpi-label">Sea Service</div>
+    <div class="kpi-value">6M 15D</div>
+    <div class="kpi-sub">Bulk Carrier (Capesize) • 88,947 GT</div>
   </div>
 
-  <div class="container">
-    <!-- Recruiter KPI Strip -->
-    <div class="kpi-strip">
-      <div class="kpi-card">
-        <div class="kpi-label">Sea Service</div>
-        <div class="kpi-value">6M 15D</div>
-        <div class="kpi-sub">Bulk Carrier (Capesize) • 88,947 GT</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">DNS Score</div>
-        <div class="kpi-value">9.19 CGPA</div>
-        <div class="kpi-sub">HIMT, Chennai (2025)</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Valid Visas &amp; CDC</div>
-        <div class="kpi-value">US + 2 CDC</div>
-        <div class="kpi-sub">Indian &amp; Marshall Islands CDC</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-label">GMDSS – GOC</div>
-        <div class="kpi-value">PROVISIONAL</div>
-        <div class="kpi-sub">Issued New Delhi • 20/11/2026</div>
-      </div>
-    </div>
-
-    <!-- Hero: Profile + Interactive World Map -->
-    <div class="hero-grid">
-      <div class="card profile-card">
-        <div class="photo-ring">
-          <img src="photo.jpg" alt="Vansh Dangi" onerror="this.src='https://ui-avatars.com/api/?name=Vansh+Dangi&background=0b182a&color=00e5ff&size=256'">
-        </div>
-        <div class="profile-name">VANSH DANGI</div>
-        <div class="profile-rank">Deck Cadet • Merchant Navy</div>
-        <div class="profile-bio">
-          Disciplined Sainik School alumnus &amp; HIMT DNS graduate with hands-on Capesize Bulk Carrier sea time, valid US Visa, dual CDCs, and STCW endorsements.
-        </div>
-
-        <div class="quick-info">
-          <div><strong>Father's Name:</strong> Govind Singh Dangi</div>
-          <div><strong>DOB:</strong> 29/10/2005 | <strong>Status:</strong> Single</div>
-          <div><strong>Languages:</strong> English, Hindi</div>
-          <div><strong>Hobbies:</strong> Football, Travelling</div>
-          <div><strong>Location:</strong> Bandiya, Kichha, Udham Singh Nagar, Uttarakhand – 263148</div>
-        </div>
-
-        <div class="btn-row">
-          <a class="btn btn-emerald" href="tel:+917251061449">Call +91 7251061449</a>
-          <button class="btn" onclick="copyEmail()">Copy Email</button>
-        </div>
-
-        <div class="radar-wrap">
-          <div class="radar"></div>
-          <div class="radar-info">
-            <div>X-BAND RADAR: <strong>ACTIVE</strong></div>
-            <div>HEADING: <strong>045° T</strong></div>
-            <div>STATUS: <strong>OPEN TO SAIL</strong></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card map-card">
-        <div class="card-header">
-          <div class="card-title">Interactive World Voyage Map</div>
-          <span style="font-size:0.78rem; color:var(--muted);">Zoom, pan &amp; click pins • Golden Arrow: GENCO TIBERIUS</span>
-        </div>
-        <div id="voyageMap"></div>
-        <div class="map-note">Sample route shown — exact ports visited on GENCO TIBERIUS can be updated inside <code>voyageWaypoints</code>.</div>
-      </div>
-    </div>
-
-    <!-- Navigation Tabs -->
-    <div class="tabs">
-      <button class="tab-btn active" onclick="openTab(event, 'sea')">Sea Service</button>
-      <button class="tab-btn" onclick="openTab(event, 'docs')">Documents</button>
-      <button class="tab-btn" onclick="openTab(event, 'stcw')">STCW Certificates</button>
-      <button class="tab-btn" onclick="openTab(event, 'edu')">Education</button>
-    </div>
-
-    <!-- Sea Service Tab -->
-    <div id="sea" class="tab-content active card">
-      <div class="card-title">Sea Service Experience</div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Vessel Name</th>
-              <th>Vessel Type</th>
-              <th>Sign On</th>
-              <th>Sign Off</th>
-              <th>Rank</th>
-              <th>GT</th>
-              <th>Duration</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>GENCO TIBERIUS</strong></td>
-              <td>Bulk Carrier (Capesize)</td>
-              <td>28/03/2026</td>
-              <td>11/10/2026</td>
-              <td><span class="badge">Deck Cadet</span></td>
-              <td>88,947</td>
-              <td>6 Months 15 Days</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- Documents Tab -->
-    <div id="docs" class="tab-content card">
-      <div class="card-title">Maritime Documents</div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Document</th>
-              <th>Document No.</th>
-              <th>Place of Issue</th>
-              <th>Date of Issue</th>
-              <th>Date of Expiry</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Indian CDC</td><td>MUM 570560</td><td>Mumbai</td><td>09/10/2024</td><td>08/10/2034</td></tr>
-            <tr><td>Marshall Islands CDC</td><td>MH 1179007</td><td>Mumbai</td><td>23/02/2026</td><td>22/02/2031</td></tr>
-            <tr><td>INDoS</td><td>24NM1113</td><td>Mumbai</td><td>07/08/2024</td><td><span class="badge">Unlimited</span></td></tr>
-            <tr><td>Passport</td><td>Z6499608</td><td>Dehradun</td><td>02/02/2024</td><td>01/02/2034</td></tr>
-            <tr><td>US Visa</td><td>W2034897</td><td>Mumbai</td><td>12/12/2025</td><td>08/12/2030</td></tr>
-            <tr><td>SID</td><td>C35231969</td><td>Chennai</td><td>24/04/2025</td><td>23/04/2035</td></tr>
-            <tr><td>GMDSS – GOC (Provisional)</td><td>D-8491</td><td>New Delhi</td><td>20/11/2026</td><td>19/05/2027</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- STCW Certificates Tab -->
-    <div id="stcw" class="tab-content card">
-      <div class="card-header">
-        <div class="card-title">STCW Certificates</div>
-        <input type="text" id="stcwSearch" class="search-box" placeholder="Search course or number..." onkeyup="filterSTCW()">
-      </div>
-      <div class="table-wrap">
-        <table id="stcwTable">
-          <thead>
-            <tr>
-              <th>Course Name</th>
-              <th>Institute</th>
-              <th>Certificate Number</th>
-              <th>Issue Date</th>
-              <th>Validity</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>EFA / FPFF / PSSR / PST</td><td>HIMT, Chennai</td><td>4020106101240265</td><td>10/09/2024</td><td><span class="badge">Unlimited</span></td></tr>
-            <tr><td>STSDSD</td><td>HIMT, Chennai</td><td>4020106621240255</td><td>24/08/2024</td><td><span class="badge">Unlimited</span></td></tr>
-            <tr><td>OCTCO</td><td>HIMT, Chennai</td><td>402010511250016</td><td>16/06/2025</td><td><span class="badge">Unlimited</span></td></tr>
-            <tr><td>LGTF</td><td>HIMT, Chennai</td><td>4020105121250036</td><td>21/06/2025</td><td><span class="badge">Unlimited</span></td></tr>
-            <tr><td>OIL / CHEM DCE (Basic)</td><td>HIMT, Chennai</td><td>COPDGSOAC25168429</td><td>10/07/2026</td><td>09/07/2031</td></tr>
-            <tr><td>GAS DCE (Basic)</td><td>HIMT, Chennai</td><td>COPDGASGAS25168430</td><td>10/07/2026</td><td>09/07/2031</td></tr>
-            <tr><td>GMDSS – GOC (Provisional)</td><td>FOSMA, Noida</td><td>D-8491</td><td>20/11/2026</td><td>19/05/2027</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- Education Tab -->
-    <div id="edu" class="tab-content card">
-      <div class="card-title">Educational Qualification</div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Qualification</th>
-              <th>Institute / School</th>
-              <th>Place</th>
-              <th>Year</th>
-              <th>Score</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>DNS (Diploma in Nautical Science)</td><td>Hindustan Institute of Maritime Training (HIMT)</td><td>Chennai</td><td>2025</td><td><span class="badge">9.19 CGPA</span></td></tr>
-            <tr><td>Class 12th</td><td>Sainik School Ghorakhal</td><td>Ghorakhal, Uttarakhand</td><td>2023</td><td>86.6%</td></tr>
-            <tr><td>Class 10th</td><td>Sainik School Ghorakhal</td><td>Ghorakhal, Uttarakhand</td><td>2021</td><td>99%</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <footer>
-      © 2026 Vansh Dangi • Maritime Bridge Portfolio • Vansh4627dangissgk@gmail.com
-    </footer>
+  <div class="kpi-card">
+    <div class="kpi-label">DNS Score</div>
+    <div class="kpi-value">9.19 CGPA</div>
+    <div class="kpi-sub">HIMT, Chennai (2025)</div>
   </div>
 
-  <div id="toast" class="toast">Email copied to clipboard!</div>
+  <div class="kpi-card">
+    <div class="kpi-label">Valid Visas & CDC</div>
+    <div class="kpi-value">US + 2 CDC</div>
+    <div class="kpi-sub">Indian & Marshall Islands CDC</div>
+  </div>
 
-  <!-- Leaflet JS -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script>
-    // Live UTC Clock
-    function updateClock() {
-      const now = new Date();
-      document.getElementById('utcClock').textContent = now.toISOString().substring(11, 19);
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
+  <div class="kpi-card">
+    <div class="kpi-label">GMDSS – GOC</div>
+    <div class="kpi-value">PROVISIONAL</div>
+    <div class="kpi-sub">Issued New Delhi • 20/11/2026</div>
+  </div>
 
-    // Tabs
-    function openTab(evt, id) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      evt.currentTarget.classList.add('active');
-    }
+</div>
 
-    // Copy Email
-    function copyEmail() {
-      navigator.clipboard.writeText('Vansh4627dangissgk@gmail.com');
-      const t = document.getElementById('toast');
-      t.style.display = 'block';
-      setTimeout(() => { t.style.display = 'none'; }, 2400);
-    }
+<!-- PROFILE + MAP -->
+<div class="hero-grid">
 
-    // Search STCW
-    function filterSTCW() {
-      const q = document.getElementById('stcwSearch').value.toLowerCase();
-      document.querySelectorAll('#stcwTable tbody tr').forEach(row => {
-        row.style.display = row.innerText.toLowerCase().includes(q) ? '' : 'none';
-      });
-    }
+  <div class="card profile-card">
 
-    // Interactive World Map (Free Esri Dark Gray — No API Key)
-    const map = L.map('voyageMap', {
-      worldCopyJump: true,
-      minZoom: 2,
-      maxZoom: 10
+    <div class="photo-ring">
+      <img src="photo.jpg"
+        alt="Vansh Dangi"
+        onerror="this.src='https://ui-avatars.com/api/?name=Vansh+Dangi&background=0b182a&color=00e5ff&size=256'">
+    </div>
+
+    <div class="profile-name">VANSH DANGI</div>
+    <div class="profile-rank">Deck Cadet • Merchant Navy</div>
+
+    <div class="profile-bio">
+      Disciplined Sainik School alumnus &amp; HIMT DNS graduate with hands-on Capesize Bulk Carrier sea time, valid US Visa, dual CDCs, and STCW endorsements.
+    </div>
+
+    <div class="quick-info">
+      <div><strong>Father's Name:</strong> Govind Singh Dangi</div>
+      <div><strong>DOB:</strong> 29/10/2005 | <strong>Status:</strong> Single</div>
+      <div><strong>Languages:</strong> English, Hindi</div>
+      <div><strong>Hobbies:</strong> Football, Travelling, Reading novels</div>
+      <div><strong>Location:</strong> Bandiya, Kichha, Udham Singh Nagar, Uttarakhand – 263148</div>
+    </div>
+
+    <div class="btn-row">
+      <a class="btn btn-emerald" href="tel:+917251061449">
+        Call +91 7251061449
+      </a>
+      <button class="btn" onclick="copyEmail()">Copy Email</button>
+    </div>
+
+  </div>
+
+  <!-- WORLD MAP -->
+  <div class="card map-card">
+
+    <div class="card-header">
+      <div class="card-title">Interactive World Voyage Map</div>
+      <span style="font-size:.78rem;color:var(--muted)">
+        Zoom, pan &amp; click pins for port info
+      </span>
+    </div>
+
+    <div id="voyageMap"></div>
+
+    <div class="voyage-legend">
+      <span class="legend-item">
+        <i class="legend-dot"></i> Visited port
+      </span>
+
+      <span class="legend-item">
+        <span class="legend-ship">🚢</span> Animated vessel
+      </span>
+
+      <span class="legend-item">━━ Voyage sequence</span>
+    </div>
+
+    <div class="map-note">
+      The vessel animation follows the supplied port sequence and restarts after reaching the final port. This is a visual voyage animation, not a live AIS/GPS position.
+    </div>
+
+  </div>
+
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="openTab(event,'sea')">Sea Service</button>
+  <button class="tab-btn" onclick="openTab(event,'docs')">Documents</button>
+  <button class="tab-btn" onclick="openTab(event,'stcw')">STCW Certificates</button>
+  <button class="tab-btn" onclick="openTab(event,'edu')">Education</button>
+</div>
+
+<!-- SEA SERVICE -->
+<div id="sea" class="tab-content active card">
+
+  <div class="card-title">Sea Service Experience</div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Vessel Name</th>
+          <th>Vessel Type</th>
+          <th>Sign On</th>
+          <th>Sign Off</th>
+          <th>Rank</th>
+          <th>GT</th>
+          <th>Duration</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td><strong>GENCO TIBERIUS</strong></td>
+          <td>Bulk Carrier (Capesize)</td>
+          <td>28/03/2026</td>
+          <td>11/10/2026</td>
+          <td><span class="badge">Deck Cadet</span></td>
+          <td>88,947</td>
+          <td>6 Months 15 Days</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- DOCUMENTS -->
+<div id="docs" class="tab-content card">
+
+  <div class="card-title">Maritime Documents</div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Document</th>
+          <th>Document No.</th>
+          <th>Place of Issue</th>
+          <th>Date of Issue</th>
+          <th>Date of Expiry</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>Indian CDC</td>
+          <td>MUM 570560</td>
+          <td>Mumbai</td>
+          <td>09/10/2024</td>
+          <td>08/10/2034</td>
+        </tr>
+
+        <tr>
+          <td>Marshall Islands CDC</td>
+          <td>MH 1179007</td>
+          <td>Mumbai</td>
+          <td>23/02/2026</td>
+          <td>22/02/2031</td>
+        </tr>
+
+        <tr>
+          <td>INDoS</td>
+          <td>24NM1113</td>
+          <td>Mumbai</td>
+          <td>07/08/2024</td>
+          <td><span class="badge">Unlimited</span></td>
+        </tr>
+
+        <tr>
+          <td>Passport</td>
+          <td>Z6499608</td>
+          <td>Dehradun</td>
+          <td>02/02/2024</td>
+          <td>01/02/2034</td>
+        </tr>
+
+        <tr>
+          <td>US Visa</td>
+          <td>W2034897</td>
+          <td>Mumbai</td>
+          <td>12/12/2025</td>
+          <td>08/12/2030</td>
+        </tr>
+
+        <tr>
+          <td>SID</td>
+          <td>C35231969</td>
+          <td>Chennai</td>
+          <td>24/04/2025</td>
+          <td>23/04/2035</td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- STCW -->
+<div id="stcw" class="tab-content card">
+
+  <div class="card-header">
+    <div class="card-title">STCW Certificates</div>
+
+    <input type="text"
+      id="stcwSearch"
+      class="search-box"
+      placeholder="Search course or number..."
+      onkeyup="filterSTCW()">
+  </div>
+
+  <div class="table-wrap">
+    <table id="stcwTable">
+
+      <thead>
+        <tr>
+          <th>Course Name</th>
+          <th>Institute</th>
+          <th>Certificate Number</th>
+          <th>Issue Date</th>
+          <th>Validity</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>EFA / FPFF / PSSR / PST</td>
+          <td>HIMT, Chennai</td>
+          <td>4020106101240265</td>
+          <td>10/09/2024</td>
+          <td><span class="badge">Unlimited</span></td>
+        </tr>
+
+        <tr>
+          <td>STSDSD</td>
+          <td>HIMT, Chennai</td>
+          <td>4020106621240255</td>
+          <td>24/08/2024</td>
+          <td><span class="badge">Unlimited</span></td>
+        </tr>
+
+        <tr>
+          <td>OCTCO</td>
+          <td>HIMT, Chennai</td>
+          <td>402010511250016</td>
+          <td>16/06/2025</td>
+          <td><span class="badge">Unlimited</span></td>
+        </tr>
+
+        <tr>
+          <td>LGTF</td>
+          <td>HIMT, Chennai</td>
+          <td>4020105121250036</td>
+          <td>21/06/2025</td>
+          <td><span class="badge">Unlimited</span></td>
+        </tr>
+
+        <tr>
+          <td>OIL / CHEM DCE (Basic)</td>
+          <td>HIMT, Chennai</td>
+          <td>COPDGSOAC25168429</td>
+          <td>10/07/2026</td>
+          <td>09/07/2031</td>
+        </tr>
+
+        <tr>
+          <td>GAS DCE (Basic)</td>
+          <td>HIMT, Chennai</td>
+          <td>COPDGASGAS25168430</td>
+          <td>10/07/2026</td>
+          <td>09/07/2031</td>
+        </tr>
+
+        <tr>
+          <td>GMDSS – GOC (Provisional)</td>
+          <td>FOSMA, Noida</td>
+          <td>D-8491</td>
+          <td>20/11/2026</td>
+          <td>19/05/2027</td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<div id="edu" class="tab-content card">
+
+  <div class="card-title">Educational Qualification</div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Qualification</th>
+          <th>Institute / School</th>
+          <th>Place</th>
+          <th>Year</th>
+          <th>Score</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>DNS (Diploma in Nautical Science)</td>
+          <td>Hindustan Institute of Maritime Training (HIMT)</td>
+          <td>Chennai</td>
+          <td>2025</td>
+          <td><span class="badge">9.19 CGPA</span></td>
+        </tr>
+
+        <tr>
+          <td>Class 12th</td>
+          <td>Sainik School Ghorakhal</td>
+          <td>Ghorakhal, Uttarakhand</td>
+          <td>2023</td>
+          <td>86.6%</td>
+        </tr>
+
+        <tr>
+          <td>Class 10th</td>
+          <td>Sainik School Ghorakhal</td>
+          <td>Ghorakhal, Uttarakhand</td>
+          <td>2021</td>
+          <td>99%</td>
+        </tr>
+
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<footer>
+  © 2026 Vansh Dangi • Maritime Bridge Portfolio • Vansh4627dangissgk@gmail.com
+</footer>
+
+</div>
+
+<div id="toast" class="toast">Email copied to clipboard!</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+/* UTC CLOCK */
+function updateClock() {
+  const now = new Date();
+  document.getElementById('utcClock').textContent =
+    now.toISOString().substring(11,19);
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+/* TABS */
+function openTab(evt,id) {
+  document.querySelectorAll('.tab-content')
+    .forEach(el=>el.classList.remove('active'));
+
+  document.querySelectorAll('.tab-btn')
+    .forEach(el=>el.classList.remove('active'));
+
+  document.getElementById(id).classList.add('active');
+  evt.currentTarget.classList.add('active');
+}
+
+/* COPY EMAIL */
+function copyEmail() {
+  const email='Vansh4627dangissgk@gmail.com';
+
+  navigator.clipboard.writeText(email).then(()=>{
+    const toast=document.getElementById('toast');
+    toast.style.display='block';
+    setTimeout(()=>toast.style.display='none',2400);
+  }).catch(()=>{
+    window.prompt('Copy email address:',email);
+  });
+}
+
+/* STCW SEARCH */
+function filterSTCW() {
+  const q=document.getElementById('stcwSearch')
+    .value.toLowerCase();
+
+  document.querySelectorAll('#stcwTable tbody tr')
+    .forEach(row=>{
+      row.style.display=
+        row.innerText.toLowerCase().includes(q)?'':'none';
     });
+}
 
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-      attribution: 'Tiles &copy; Esri',
-      maxZoom: 16
-    }).addTo(map);
+/* WORLD VOYAGE MAP */
 
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 16,
-      opacity: 0.72
-    }).addTo(map);
+const map=L.map('voyageMap',{
+  worldCopyJump:true,
+  zoomControl:true,
+  scrollWheelZoom:true,
+  minZoom:2,
+  maxZoom:19
+});
 
-    // Sample Ports — exact visited ports baad mein yahan update kar sakti hain
-    const voyageWaypoints = [
-      { name: "Mumbai Port, India", coords: [18.94, 72.83], note: "Documentation / Base Port" },
-      { name: "Chennai, India", coords: [13.08, 80.27], note: "HIMT Training & SID" },
-      { name: "Singapore Strait", coords: [1.26, 103.82], note: "Sample Transit Route" },
-      { name: "Richards Bay, South Africa", coords: [-28.80, 32.08], note: "Sample Capesize Bulk Port" }
-    ];
+/* Detailed world map */
+L.tileLayer(
+  'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+  {
+    attribution:
+      '&copy; OpenStreetMap contributors &copy; CARTO',
+    subdomains:'abcd',
+    maxZoom:19,
+    noWrap:false
+  }
+).addTo(map);
 
-    const routeCoords = voyageWaypoints.map(p => p.coords);
+/* PORTS IN ACTUAL SUPPLIED ORDER */
 
-    // Outer glow route
-    L.polyline(routeCoords, {
-      color: '#00e5ff', weight: 6, opacity: 0.18
-    }).addTo(map);
+const voyageWaypoints=[
 
-    // Crisp dashed voyage track
-    L.polyline(routeCoords, {
-      color: '#00e5ff', weight: 2.5, dashArray: '8, 10', opacity: 0.95
-    }).addTo(map);
+  {
+    name:'Cape Town',
+    country:'South Africa',
+    coords:[-33.906,18.435]
+  },
 
-    // Auto-center map cleanly on the route
-    map.fitBounds(routeCoords, { padding: [45, 45] });
+  {
+    name:'Singapore',
+    country:'Singapore',
+    coords:[1.264,103.822]
+  },
 
-    // Glowing port markers
-    voyageWaypoints.forEach(p => {
-      L.circleMarker(p.coords, {
-        radius: 11, fillColor: '#00ff9d', color: '#00ff9d', weight: 1, opacity: 0.4, fillOpacity: 0.18
-      }).addTo(map);
+  {
+    name:'Pohang',
+    country:'South Korea',
+    coords:[36.019,129.343]
+  },
 
-      L.circleMarker(p.coords, {
-        radius: 5.5, fillColor: '#00ff9d', color: '#050b14', weight: 1.5, opacity: 1, fillOpacity: 1
-      })
-      .addTo(map)
-      .bindPopup(`<b style="color:#0a192f; font-size:13px;">${p.name}</b><br><span style="font-size:12px; color:#334155;">${p.note}</span>`);
-    });
+  {
+    name:'Newcastle',
+    country:'Australia',
+    coords:[-32.928,151.782]
+  },
 
-    // Moving Rotating Ship Arrow (Asli ECDIS Vessel Icon)
-    const shipIcon = L.divIcon({
-      className: '',
-      html: `<div id="shipArrow" style="width:20px;height:20px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 8px #ffb800);">
-               <svg viewBox="0 0 24 24" width="20" height="20" fill="#ffb800" stroke="#050b14" stroke-width="1.5">
-                 <path d="M12 2L19 20L12 16L5 20L12 2Z"/>
-               </svg>
-             </div>`,
-      iconSize: [20, 20],
-      iconAnchor: [10, 10]
-    });
+  {
+    name:'Dangjin',
+    country:'South Korea',
+    coords:[36.976,126.735]
+  },
 
-    const shipMarker = L.marker(routeCoords[0], { icon: shipIcon }).addTo(map)
-      .bindPopup('<b style="color:#0a192f;">GENCO TIBERIUS</b><br><span style="font-size:12px;">Capesize Bulk Carrier</span>');
+  {
+    name:'São Luís, Maranhão',
+    country:'Brazil',
+    coords:[-2.571,-44.367]
+  },
 
-    let seg = 0, t = 0;
-    function animateShip() {
-      const a = routeCoords[seg];
-      const b = routeCoords[seg + 1];
-      t += 0.004;
-      if (t >= 1) {
-        t = 0;
-        seg = (seg + 1) % (routeCoords.length - 1);
+  {
+    name:'Zhoushan',
+    country:'China',
+    coords:[29.985,122.207]
+  },
+
+  {
+    name:'Rugao',
+    country:'China',
+    coords:[32.371,120.574]
+  }
+
+];
+
+const routeCoords=voyageWaypoints.map(p=>p.coords);
+
+/* PORT MARKERS */
+
+voyageWaypoints.forEach((port,index)=>{
+
+  const icon=L.divIcon({
+    className:'',
+    html:`<div class="port-number">${index+1}</div>`,
+    iconSize:[29,29],
+    iconAnchor:[14.5,14.5]
+  });
+
+  L.marker(port.coords,{
+    icon,
+    title:`${index+1}. ${port.name}`
+  })
+  .addTo(map)
+  .bindPopup(`
+    <div class="port-popup-title">
+      ${index+1}. ${port.name}
+    </div>
+    <div class="port-popup-sub">
+      ${port.country}
+    </div>
+  `);
+
+});
+
+/* GLOWING VOYAGE LINE */
+
+const routeGlow=L.polyline([],{
+  color:'#00cfff',
+  weight:11,
+  opacity:.19,
+  lineCap:'round',
+  lineJoin:'round'
+}).addTo(map);
+
+const routeLine=L.polyline([],{
+  color:'#00e5ff',
+  weight:3.8,
+  opacity:1,
+  lineCap:'round',
+  lineJoin:'round'
+}).addTo(map);
+
+/* SHIP MARKER */
+
+const vesselIcon=L.divIcon({
+  className:'ship-marker',
+  html:'<span aria-label="Animated vessel">🚢</span>',
+  iconSize:[44,44],
+  iconAnchor:[22,22]
+});
+
+const vesselMarker=L.marker(routeCoords[0],{
+  icon:vesselIcon,
+  zIndexOffset:1200,
+  title:'GENCO TIBERIUS - Animated voyage'
+}).addTo(map);
+
+vesselMarker.bindPopup(`
+  <div class="port-popup-title">GENCO TIBERIUS</div>
+  <div class="port-popup-sub">
+    Animated voyage route — not live AIS/GPS.
+  </div>
+`);
+
+/* DISTANCE CALCULATION */
+
+function distanceKm(a,b){
+
+  const rad=v=>v*Math.PI/180;
+
+  const dLat=rad(b[0]-a[0]);
+  const dLon=rad(b[1]-a[1]);
+
+  const lat1=rad(a[0]);
+  const lat2=rad(b[0]);
+
+  const h=
+    Math.sin(dLat/2)**2+
+    Math.cos(lat1)*Math.cos(lat2)*
+    Math.sin(dLon/2)**2;
+
+  return 6371*2*Math.atan2(
+    Math.sqrt(h),
+    Math.sqrt(1-h)
+  );
+}
+
+const segmentDistances=routeCoords.slice(1)
+  .map((point,i)=>distanceKm(routeCoords[i],point));
+
+const totalDistance=segmentDistances.reduce(
+  (sum,value)=>sum+value,0
+);
+
+/* ONE COMPLETE VISUAL VOYAGE */
+const voyageDuration=65000;
+
+/* POSITION INTERPOLATION */
+
+function interpolate(a,b,fraction){
+  return [
+    a[0]+(b[0]-a[0])*fraction,
+    a[1]+(b[1]-a[1])*fraction
+  ];
+}
+
+/* DRAW ROUTE AND MOVE SHIP */
+
+function renderVoyage(progress){
+
+  const targetDistance=totalDistance*progress;
+
+  let travelled=0;
+  const drawnCoords=[routeCoords[0]];
+  let shipPosition=routeCoords[0];
+
+  for(let i=0;i<segmentDistances.length;i++){
+
+    const segmentLength=segmentDistances[i];
+
+    const start=routeCoords[i];
+    const end=routeCoords[i+1];
+
+    if(targetDistance>=travelled+segmentLength){
+
+      drawnCoords.push(end);
+      shipPosition=end;
+      travelled+=segmentLength;
+
+    } else {
+
+      const fraction=Math.max(
+        0,
+        Math.min(
+          1,
+          (targetDistance-travelled)/segmentLength
+        )
+      );
+
+      shipPosition=interpolate(start,end,fraction);
+
+      if(fraction>0){
+        drawnCoords.push(shipPosition);
       }
-      const lat = a[0] + (b[0] - a[0]) * t;
-      const lng = a[1] + (b[1] - a[1]) * t;
-      shipMarker.setLatLng([lat, lng]);
 
-      const angle = Math.atan2(b[1] - a[1], b[0] - a[0]) * (180 / Math.PI);
-      const arrow = document.getElementById('shipArrow');
-      if (arrow) arrow.style.transform = `rotate(${angle}deg)`;
-
-      requestAnimationFrame(animateShip);
+      break;
     }
-    animateShip();
-  </script>
+  }
+
+  routeGlow.setLatLngs(drawnCoords);
+  routeLine.setLatLngs(drawnCoords);
+  vesselMarker.setLatLng(shipPosition);
+}
+
+/* CONTINUOUS VOYAGE ANIMATION */
+
+function animateVoyage(startTime){
+
+  function frame(now){
+
+    const progress=Math.min(
+      (now-startTime)/voyageDuration,
+      1
+    );
+
+    renderVoyage(progress);
+
+    if(progress<1){
+
+      requestAnimationFrame(frame);
+
+    } else {
+
+      /* Wait at final port, then restart */
+      setTimeout(()=>{
+
+        routeGlow.setLatLngs([]);
+        routeLine.setLatLngs([]);
+
+        vesselMarker.setLatLng(routeCoords[0]);
+
+        requestAnimationFrame(nextStart=>{
+          animateVoyage(nextStart);
+        });
+
+      },2500);
+
+    }
+  }
+
+  requestAnimationFrame(frame);
+}
+
+/* INITIAL WORLD VIEW */
+
+map.fitWorld({padding:[12,12]});
+
+renderVoyage(0);
+
+setTimeout(()=>{
+  map.invalidateSize();
+  animateVoyage(performance.now());
+},300);
+
+</script>
+
 </body>
 </html>
