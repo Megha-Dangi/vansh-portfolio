@@ -7,6 +7,7 @@
 <title>Vansh Dangi | Deck Cadet • Maritime Portfolio</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 <style>
@@ -20,8 +21,15 @@
   --muted:#8ea9c7;
 }
 
-* {box-sizing:border-box;margin:0;padding:0}
-html {scroll-behavior:smooth}
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+}
 
 body {
   font-family:'Inter',sans-serif;
@@ -46,7 +54,8 @@ body::before {
   background-size:48px 48px;
 }
 
-/* Header */
+/* HEADER */
+
 .hud-bar {
   position:sticky;
   top:0;
@@ -80,7 +89,9 @@ body::before {
   align-items:center;
 }
 
-.hud-metrics strong {color:var(--text)}
+.hud-metrics strong {
+  color:var(--text);
+}
 
 .hud-badge {
   padding:5px 12px;
@@ -92,7 +103,8 @@ body::before {
   font-size:.72rem;
 }
 
-/* Main */
+/* MAIN CONTAINER */
+
 .container {
   position:relative;
   z-index:1;
@@ -101,7 +113,8 @@ body::before {
   padding:0 18px 48px;
 }
 
-/* Summary cards */
+/* SUMMARY CARDS */
+
 .kpi-strip {
   display:grid;
   grid-template-columns:repeat(4,1fr);
@@ -143,7 +156,8 @@ body::before {
   margin-top:4px;
 }
 
-/* Profile and map */
+/* PROFILE AND MAP */
+
 .hero-grid {
   display:grid;
   grid-template-columns:350px 1fr;
@@ -160,7 +174,8 @@ body::before {
   box-shadow:0 12px 34px rgba(0,0,0,.42);
 }
 
-/* Profile */
+/* PROFILE */
+
 .profile-card {
   text-align:center;
   display:flex;
@@ -222,7 +237,9 @@ body::before {
   margin-bottom:16px;
 }
 
-.quick-info strong {color:var(--text)}
+.quick-info strong {
+  color:var(--text);
+}
 
 .btn-row {
   display:flex;
@@ -243,6 +260,7 @@ body::before {
   cursor:pointer;
   text-decoration:none;
   text-align:center;
+  transition:.25s;
 }
 
 .btn-emerald {
@@ -260,7 +278,8 @@ body::before {
   background:var(--emerald);
 }
 
-/* Voyage map */
+/* WORLD MAP */
+
 .map-card {
   display:flex;
   flex-direction:column;
@@ -393,7 +412,8 @@ body::before {
   font-size:25px;
 }
 
-/* Tabs */
+/* TABS */
+
 .tabs {
   display:flex;
   gap:10px;
@@ -410,6 +430,7 @@ body::before {
   font-family:'Orbitron',sans-serif;
   font-size:.78rem;
   cursor:pointer;
+  transition:.25s;
 }
 
 .tab-btn.active,
@@ -419,18 +440,28 @@ body::before {
   background:rgba(0,229,255,.14);
 }
 
-.tab-content {display:none}
+.tab-content {
+  display:none;
+}
+
 .tab-content.active {
   display:block;
   animation:fadeIn .28s ease;
 }
 
 @keyframes fadeIn {
-  from {opacity:0;transform:translateY(6px)}
-  to {opacity:1;transform:translateY(0)}
+  from {
+    opacity:0;
+    transform:translateY(6px);
+  }
+  to {
+    opacity:1;
+    transform:translateY(0);
+  }
 }
 
-/* Tables */
+/* TABLES */
+
 .search-box {
   width:100%;
   max-width:340px;
@@ -440,6 +471,11 @@ body::before {
   background:#071221;
   color:var(--text);
   font-size:.85rem;
+}
+
+.search-box:focus {
+  outline:none;
+  border-color:var(--cyan);
 }
 
 .table-wrap {
@@ -464,6 +500,7 @@ th {
   font-family:'JetBrains Mono',monospace;
   font-size:.76rem;
   text-transform:uppercase;
+  letter-spacing:.6px;
   background:rgba(0,229,255,.06);
 }
 
@@ -482,6 +519,8 @@ tr:hover td {
   border:1px solid rgba(0,255,157,.32);
 }
 
+/* TOAST */
+
 .toast {
   position:fixed;
   bottom:22px;
@@ -492,8 +531,13 @@ tr:hover td {
   color:var(--emerald);
   padding:11px 18px;
   border-radius:8px;
+  font-size:.86rem;
+  font-weight:600;
   display:none;
+  box-shadow:0 8px 25px rgba(0,0,0,.55);
 }
+
+/* FOOTER */
 
 footer {
   text-align:center;
@@ -504,40 +548,74 @@ footer {
   border-top:1px solid rgba(255,255,255,.08);
 }
 
+/* RESPONSIVE */
+
 @media(max-width:940px) {
-  .hero-grid {grid-template-columns:1fr}
+  .hero-grid {
+    grid-template-columns:1fr;
+  }
 }
 
 @media(max-width:820px) {
-  .kpi-strip {grid-template-columns:repeat(2,1fr)}
+  .kpi-strip {
+    grid-template-columns:repeat(2,1fr);
+  }
 }
 
 @media(max-width:600px) {
-  .hud-bar {padding:12px}
-  .hud-metrics {gap:9px}
-  .kpi-value {font-size:1rem}
-  .card {padding:15px}
-  #voyageMap {height:390px;min-height:360px}
+  .hud-bar {
+    padding:12px;
+  }
+
+  .hud-metrics {
+    gap:9px;
+  }
+
+  .kpi-value {
+    font-size:1rem;
+  }
+
+  .card {
+    padding:15px;
+  }
+
+  #voyageMap {
+    height:390px;
+    min-height:360px;
+  }
 }
+
 </style>
 </head>
 
 <body>
 
 <!-- HEADER -->
+
 <div class="hud-bar">
-  <div class="hud-brand">VANSH DANGI</div>
-  <div class="hud-metrics">
-    <span>RANK: <strong>DECK CADET</strong></span>
-    <span>VESSEL: <strong>GENCO TIBERIUS</strong></span>
-    <span>UTC: <strong id="utcClock">--:--:--</strong></span>
-    <span class="hud-badge">AVAILABLE TO JOIN</span>
+
+  <div class="hud-brand">
+    VANSH DANGI
   </div>
+
+  <div class="hud-metrics">
+
+    <span>RANK: <strong>DECK CADET</strong></span>
+
+    <span>VESSEL: <strong>GENCO TIBERIUS</strong></span>
+
+    <span>UTC: <strong id="utcClock">--:--:--</strong></span>
+
+    <span class="hud-badge">AVAILABLE TO JOIN</span>
+
+  </div>
+
 </div>
 
 <div class="container">
 
-<!-- SUMMARY -->
+<!-- SUMMARY CARDS -->
+
 <div class="kpi-strip">
 
   <div class="kpi-card">
@@ -559,95 +637,171 @@ footer {
   </div>
 
   <div class="kpi-card">
-    <div class="kpi-label">GMDSS – GOC</div>
-    <div class="kpi-value">PROVISIONAL</div>
-    <div class="kpi-sub">Issued New Delhi • 20/11/2026</div>
+    <div class="kpi-label">Vessel Type</div>
+    <div class="kpi-value">CAPESIZE</div>
+    <div class="kpi-sub">Bulk Carrier • GENCO TIBERIUS</div>
   </div>
 
 </div>
 
-<!-- PROFILE + MAP -->
+<!-- PROFILE AND MAP -->
+
 <div class="hero-grid">
+
+  <!-- PROFILE CARD -->
 
   <div class="card profile-card">
 
     <div class="photo-ring">
-      <img src="photo.jpg"
+
+      <img
+        src="photo.jpg"
         alt="Vansh Dangi"
         onerror="this.src='https://ui-avatars.com/api/?name=Vansh+Dangi&background=0b182a&color=00e5ff&size=256'">
+
     </div>
 
-    <div class="profile-name">VANSH DANGI</div>
-    <div class="profile-rank">Deck Cadet • Merchant Navy</div>
+    <div class="profile-name">
+      VANSH DANGI
+    </div>
+
+    <div class="profile-rank">
+      Deck Cadet • Merchant Navy
+    </div>
 
     <div class="profile-bio">
       Disciplined Sainik School alumnus &amp; HIMT DNS graduate with hands-on Capesize Bulk Carrier sea time, valid US Visa, dual CDCs, and STCW endorsements.
     </div>
 
     <div class="quick-info">
-      <div><strong>Father's Name:</strong> Govind Singh Dangi</div>
-      <div><strong>DOB:</strong> 29/10/2005 | <strong>Status:</strong> Single</div>
-      <div><strong>Languages:</strong> English, Hindi</div>
-      <div><strong>Hobbies:</strong> Football, Travelling, Reading novels</div>
-      <div><strong>Location:</strong> Bandiya, Kichha, Udham Singh Nagar, Uttarakhand – 263148</div>
+
+      <div>
+        <strong>Father's Name:</strong> Govind Singh Dangi
+      </div>
+
+      <div>
+        <strong>DOB:</strong> 29/10/2005 |
+        <strong>Status:</strong> Single
+      </div>
+
+      <div>
+        <strong>Languages:</strong> English, Hindi
+      </div>
+
+      <div>
+        <strong>Hobbies:</strong> Football, Travelling, Reading novels
+      </div>
+
+      <div>
+        <strong>Location:</strong> Bandiya, Kichha, Udham Singh Nagar, Uttarakhand – 263148
+      </div>
+
     </div>
 
     <div class="btn-row">
-      <a class="btn btn-emerald" href="tel:+917251061449">
+
+      <a
+        class="btn btn-emerald"
+        href="tel:+917251061449">
         Call +91 7251061449
       </a>
-      <button class="btn" onclick="copyEmail()">Copy Email</button>
+
+      <button
+        class="btn"
+        onclick="copyEmail()">
+        Copy Email
+      </button>
+
     </div>
 
   </div>
 
-  <!-- WORLD MAP -->
+  <!-- INTERACTIVE MAP -->
+
   <div class="card map-card">
 
     <div class="card-header">
-      <div class="card-title">Interactive World Voyage Map</div>
+
+      <div class="card-title">
+        Interactive World Voyage Map
+      </div>
+
       <span style="font-size:.78rem;color:var(--muted)">
         Zoom, pan &amp; click pins for port info
       </span>
+
     </div>
 
     <div id="voyageMap"></div>
 
     <div class="voyage-legend">
+
       <span class="legend-item">
-        <i class="legend-dot"></i> Visited port
+        <i class="legend-dot"></i>
+        Visited port
       </span>
 
       <span class="legend-item">
-        <span class="legend-ship">🚢</span> Animated vessel
+        <span class="legend-ship">🚢</span>
+        Animated vessel
       </span>
 
-      <span class="legend-item">━━ Voyage sequence</span>
+      <span class="legend-item">
+        ━━ Voyage route
+      </span>
+
     </div>
 
     <div class="map-note">
-      The vessel animation follows the supplied port sequence and restarts after reaching the final port. This is a visual voyage animation, not a live AIS/GPS position.
+      The vessel animation follows the supplied port sequence and restarts after reaching the final port. This is a visual voyage animation, not live AIS/GPS tracking.
     </div>
 
   </div>
 
 </div>
 
-<!-- TABS -->
+<!-- NAVIGATION TABS -->
+
 <div class="tabs">
-  <button class="tab-btn active" onclick="openTab(event,'sea')">Sea Service</button>
-  <button class="tab-btn" onclick="openTab(event,'docs')">Documents</button>
-  <button class="tab-btn" onclick="openTab(event,'stcw')">STCW Certificates</button>
-  <button class="tab-btn" onclick="openTab(event,'edu')">Education</button>
+
+  <button
+    class="tab-btn active"
+    onclick="openTab(event,'sea')">
+    Sea Service
+  </button>
+
+  <button
+    class="tab-btn"
+    onclick="openTab(event,'docs')">
+    Documents
+  </button>
+
+  <button
+    class="tab-btn"
+    onclick="openTab(event,'stcw')">
+    STCW Certificates
+  </button>
+
+  <button
+    class="tab-btn"
+    onclick="openTab(event,'edu')">
+    Education
+  </button>
+
 </div>
 
 <!-- SEA SERVICE -->
+
 <div id="sea" class="tab-content active card">
 
-  <div class="card-title">Sea Service Experience</div>
+  <div class="card-title">
+    Sea Service Experience
+  </div>
 
   <div class="table-wrap">
+
     <table>
+
       <thead>
         <tr>
           <th>Vessel Name</th>
@@ -661,6 +815,7 @@ footer {
       </thead>
 
       <tbody>
+
         <tr>
           <td><strong>GENCO TIBERIUS</strong></td>
           <td>Bulk Carrier (Capesize)</td>
@@ -670,18 +825,27 @@ footer {
           <td>88,947</td>
           <td>6 Months 15 Days</td>
         </tr>
+
       </tbody>
+
     </table>
+
   </div>
+
 </div>
 
 <!-- DOCUMENTS -->
+
 <div id="docs" class="tab-content card">
 
-  <div class="card-title">Maritime Documents</div>
+  <div class="card-title">
+    Maritime Documents
+  </div>
 
   <div class="table-wrap">
+
     <table>
+
       <thead>
         <tr>
           <th>Document</th>
@@ -693,6 +857,7 @@ footer {
       </thead>
 
       <tbody>
+
         <tr>
           <td>Indian CDC</td>
           <td>MUM 570560</td>
@@ -742,24 +907,34 @@ footer {
         </tr>
 
       </tbody>
+
     </table>
+
   </div>
+
 </div>
 
-<!-- STCW -->
+<!-- STCW CERTIFICATES -->
+
 <div id="stcw" class="tab-content card">
 
   <div class="card-header">
-    <div class="card-title">STCW Certificates</div>
 
-    <input type="text"
+    <div class="card-title">
+      STCW Certificates
+    </div>
+
+    <input
+      type="text"
       id="stcwSearch"
       class="search-box"
       placeholder="Search course or number..."
       onkeyup="filterSTCW()">
+
   </div>
 
   <div class="table-wrap">
+
     <table id="stcwTable">
 
       <thead>
@@ -822,26 +997,26 @@ footer {
           <td>09/07/2031</td>
         </tr>
 
-        <tr>
-          <td>GMDSS – GOC (Provisional)</td>
-          <td>FOSMA, Noida</td>
-          <td>D-8491</td>
-          <td>20/11/2026</td>
-          <td>19/05/2027</td>
-        </tr>
-
       </tbody>
+
     </table>
+
   </div>
+
 </div>
 
 <!-- EDUCATION -->
+
 <div id="edu" class="tab-content card">
 
-  <div class="card-title">Educational Qualification</div>
+  <div class="card-title">
+    Educational Qualification
+  </div>
 
   <div class="table-wrap">
+
     <table>
+
       <thead>
         <tr>
           <th>Qualification</th>
@@ -879,9 +1054,14 @@ footer {
         </tr>
 
       </tbody>
+
     </table>
+
   </div>
+
 </div>
+
+<!-- FOOTER -->
 
 <footer>
   © 2026 Vansh Dangi • Maritime Bridge Portfolio • Vansh4627dangissgk@gmail.com
@@ -889,24 +1069,35 @@ footer {
 
 </div>
 
-<div id="toast" class="toast">Email copied to clipboard!</div>
+<div id="toast" class="toast">
+  Email copied to clipboard!
+</div>
+
+<!-- LEAFLET MAP -->
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script>
 
 /* UTC CLOCK */
+
 function updateClock() {
+
   const now = new Date();
+
   document.getElementById('utcClock').textContent =
     now.toISOString().substring(11,19);
+
 }
 
 setInterval(updateClock,1000);
 updateClock();
 
+
 /* TABS */
+
 function openTab(evt,id) {
+
   document.querySelectorAll('.tab-content')
     .forEach(el=>el.classList.remove('active'));
 
@@ -914,35 +1105,56 @@ function openTab(evt,id) {
     .forEach(el=>el.classList.remove('active'));
 
   document.getElementById(id).classList.add('active');
+
   evt.currentTarget.classList.add('active');
+
 }
+
 
 /* COPY EMAIL */
+
 function copyEmail() {
+
   const email='Vansh4627dangissgk@gmail.com';
 
-  navigator.clipboard.writeText(email).then(()=>{
-    const toast=document.getElementById('toast');
-    toast.style.display='block';
-    setTimeout(()=>toast.style.display='none',2400);
-  }).catch(()=>{
-    window.prompt('Copy email address:',email);
-  });
+  navigator.clipboard.writeText(email)
+    .then(()=>{
+
+      const toast=document.getElementById('toast');
+
+      toast.style.display='block';
+
+      setTimeout(()=>{
+        toast.style.display='none';
+      },2400);
+
+    })
+    .catch(()=>{
+      window.prompt('Copy email address:',email);
+    });
+
 }
 
+
 /* STCW SEARCH */
+
 function filterSTCW() {
+
   const q=document.getElementById('stcwSearch')
     .value.toLowerCase();
 
   document.querySelectorAll('#stcwTable tbody tr')
     .forEach(row=>{
+
       row.style.display=
         row.innerText.toLowerCase().includes(q)?'':'none';
+
     });
+
 }
 
-/* WORLD VOYAGE MAP */
+
+/* INTERACTIVE WORLD VOYAGE MAP */
 
 const map=L.map('voyageMap',{
   worldCopyJump:true,
@@ -952,7 +1164,9 @@ const map=L.map('voyageMap',{
   maxZoom:19
 });
 
-/* Detailed world map */
+
+/* DETAILED WORLD MAP */
+
 L.tileLayer(
   'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
   {
@@ -964,7 +1178,8 @@ L.tileLayer(
   }
 ).addTo(map);
 
-/* PORTS IN ACTUAL SUPPLIED ORDER */
+
+/* PORTS IN THE SUPPLIED ORDER */
 
 const voyageWaypoints=[
 
@@ -1020,15 +1235,21 @@ const voyageWaypoints=[
 
 const routeCoords=voyageWaypoints.map(p=>p.coords);
 
+
 /* PORT MARKERS */
 
 voyageWaypoints.forEach((port,index)=>{
 
   const icon=L.divIcon({
+
     className:'',
+
     html:`<div class="port-number">${index+1}</div>`,
+
     iconSize:[29,29],
+
     iconAnchor:[14.5,14.5]
+
   });
 
   L.marker(port.coords,{
@@ -1047,56 +1268,79 @@ voyageWaypoints.forEach((port,index)=>{
 
 });
 
+
 /* GLOWING VOYAGE LINE */
 
 const routeGlow=L.polyline([],{
+
   color:'#00cfff',
   weight:11,
   opacity:.19,
   lineCap:'round',
   lineJoin:'round'
+
 }).addTo(map);
 
+
 const routeLine=L.polyline([],{
+
   color:'#00e5ff',
   weight:3.8,
   opacity:1,
   lineCap:'round',
   lineJoin:'round'
+
 }).addTo(map);
 
-/* SHIP MARKER */
+
+/* ANIMATED SHIP */
 
 const vesselIcon=L.divIcon({
+
   className:'ship-marker',
-  html:'<span aria-label="Animated vessel">🚢</span>',
+
+  html:'<span>🚢</span>',
+
   iconSize:[44,44],
+
   iconAnchor:[22,22]
+
 });
 
+
 const vesselMarker=L.marker(routeCoords[0],{
+
   icon:vesselIcon,
+
   zIndexOffset:1200,
-  title:'GENCO TIBERIUS - Animated voyage'
+
+  title:'GENCO TIBERIUS'
+
 }).addTo(map);
 
+
 vesselMarker.bindPopup(`
-  <div class="port-popup-title">GENCO TIBERIUS</div>
+  <div class="port-popup-title">
+    GENCO TIBERIUS
+  </div>
   <div class="port-popup-sub">
     Animated voyage route — not live AIS/GPS.
   </div>
 `);
 
+
 /* DISTANCE CALCULATION */
 
-function distanceKm(a,b){
+function distanceKm(a,b) {
 
   const rad=v=>v*Math.PI/180;
 
   const dLat=rad(b[0]-a[0]);
+
   const dLon=rad(b[1]-a[1]);
 
   const lat1=rad(a[0]);
+
   const lat2=rad(b[0]);
 
   const h=
@@ -1108,7 +1352,9 @@ function distanceKm(a,b){
     Math.sqrt(h),
     Math.sqrt(1-h)
   );
+
 }
+
 
 const segmentDistances=routeCoords.slice(1)
   .map((point,i)=>distanceKm(routeCoords[i],point));
@@ -1117,39 +1363,53 @@ const totalDistance=segmentDistances.reduce(
   (sum,value)=>sum+value,0
 );
 
-/* ONE COMPLETE VISUAL VOYAGE */
+
+/* VOYAGE DURATION */
+
 const voyageDuration=65000;
+
 
 /* POSITION INTERPOLATION */
 
-function interpolate(a,b,fraction){
+function interpolate(a,b,fraction) {
+
   return [
+
     a[0]+(b[0]-a[0])*fraction,
+
     a[1]+(b[1]-a[1])*fraction
+
   ];
+
 }
+
 
 /* DRAW ROUTE AND MOVE SHIP */
 
-function renderVoyage(progress){
+function renderVoyage(progress) {
 
   const targetDistance=totalDistance*progress;
 
   let travelled=0;
+
   const drawnCoords=[routeCoords[0]];
+
   let shipPosition=routeCoords[0];
 
-  for(let i=0;i<segmentDistances.length;i++){
+  for(let i=0;i<segmentDistances.length;i++) {
 
     const segmentLength=segmentDistances[i];
 
     const start=routeCoords[i];
+
     const end=routeCoords[i+1];
 
-    if(targetDistance>=travelled+segmentLength){
+    if(targetDistance>=travelled+segmentLength) {
 
       drawnCoords.push(end);
+
       shipPosition=end;
+
       travelled+=segmentLength;
 
     } else {
@@ -1164,24 +1424,30 @@ function renderVoyage(progress){
 
       shipPosition=interpolate(start,end,fraction);
 
-      if(fraction>0){
+      if(fraction>0) {
         drawnCoords.push(shipPosition);
       }
 
       break;
+
     }
+
   }
 
   routeGlow.setLatLngs(drawnCoords);
+
   routeLine.setLatLngs(drawnCoords);
+
   vesselMarker.setLatLng(shipPosition);
+
 }
+
 
 /* CONTINUOUS VOYAGE ANIMATION */
 
-function animateVoyage(startTime){
+function animateVoyage(startTime) {
 
-  function frame(now){
+  function frame(now) {
 
     const progress=Math.min(
       (now-startTime)/voyageDuration,
@@ -1190,16 +1456,18 @@ function animateVoyage(startTime){
 
     renderVoyage(progress);
 
-    if(progress<1){
+    if(progress<1) {
 
       requestAnimationFrame(frame);
 
     } else {
 
-      /* Wait at final port, then restart */
+      /* PAUSE AT FINAL PORT AND RESTART */
+
       setTimeout(()=>{
 
         routeGlow.setLatLngs([]);
+
         routeLine.setLatLngs([]);
 
         vesselMarker.setLatLng(routeCoords[0]);
@@ -1211,20 +1479,28 @@ function animateVoyage(startTime){
       },2500);
 
     }
+
   }
 
   requestAnimationFrame(frame);
+
 }
+
 
 /* INITIAL WORLD VIEW */
 
-map.fitWorld({padding:[12,12]});
+map.fitWorld({
+  padding:[12,12]
+});
 
 renderVoyage(0);
 
 setTimeout(()=>{
+
   map.invalidateSize();
+
   animateVoyage(performance.now());
+
 },300);
 
 </script>
